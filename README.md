@@ -7,7 +7,12 @@ My open-source work focuses on what happens when a write, a request or a worker 
 ## Linux I/O and storage
 
 - [Delta Lake in Rust · merged #5153](https://github.com/delta-io/delta-rs/pull/5153) — I reproduced lost commits after a simulated power cut on Linux ext4, added regression tests and fixed how local writes and new table directories are synced.
+- [liburing · merged #1709](https://github.com/axboe/liburing/pull/1709) — I wrote the C regression test for a lost wakeup in `io_uring`: a cancelled accept could leave another one waiting forever. The test fails on Linux 7.4 and passes with Jens Axboe's kernel fix.
 - [Rust io-uring · merged #402](https://github.com/tokio-rs/io-uring/pull/402) — I implemented and tested offset and length support for syncing a byte range. Released in v0.7.14.
+
+## Low-latency messaging
+
+- [Aeron · merged #2329](https://github.com/aeron-io/aeron/pull/2329) — I found and fixed a bug in the C media driver where the port counter could overflow when a wildcard range ends at 65535. Both new tests fail without the fix.
 
 ## Personal projects
 
